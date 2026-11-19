@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>io.quassar</groupId><artifactId>quassar-plugins</artifactId><version>0.1.0</version></parent>
+    <artifactId>vscode-plugin</artifactId>
+    <packaging>pom</packaging>
+    <name>Quassar VS Code plugin</name>
+    <profiles><profile><id>ide-plugins</id><build><plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+            <configuration><executable>${npm.executable}</executable><workingDirectory>${project.basedir}</workingDirectory></configuration>
+            <executions>
+                <execution><id>npm-ci</id><phase>generate-resources</phase><goals><goal>exec</goal></goals><configuration><arguments><argument>ci</argument><argument>--ignore-scripts</argument></arguments></configuration></execution>
+                <execution><id>test-extension</id><phase>test</phase><goals><goal>exec</goal></goals><configuration><skip>${skipTests}</skip><arguments><argument>test</argument></arguments></configuration></execution>
+                <execution><id>package-vsix</id><phase>package</phase><goals><goal>exec</goal></goals><configuration><arguments><argument>run</argument><argument>package</argument></arguments></configuration></execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId>
+            <executions><execution><id>attach-vsix</id><phase>package</phase><goals><goal>attach-artifact</goal></goals><configuration><artifacts><artifact><file>${project.basedir}/quassar-java-sdk-${project.version}.vsix</file><type>vsix</type></artifact></artifacts></configuration></execution></executions>
+        </plugin>
+    </plugins></build></profile></profiles>
+</project>

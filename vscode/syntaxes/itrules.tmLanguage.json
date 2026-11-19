@@ -1,0 +1,25 @@
+{
+  "name": "Itrules",
+  "scopeName": "source.itrules",
+  "patterns": [
+    {
+      "name": "meta.rule.itrules",
+      "begin": "^(rule)\\b",
+      "beginCaptures": { "1": { "name": "keyword.control.itrules" } },
+      "end": "$",
+      "patterns": [{ "name": "keyword.operator.logical.itrules", "match": "\\b(?:and|or|not)\\b" }]
+    },
+    { "include": "#marks" }
+  ],
+  "repository": {
+    "marks": {
+      "patterns": [
+        { "name": "constant.character.escape.itrules", "match": "\\$(?:\\$|<<|>>|~)" },
+        { "name": "string.interpolated.itrules", "match": "\\$(?:<[^>\\r\\n]+>)?[\\p{L}_][\\p{L}\\p{N}_-]*" },
+        { "name": "entity.name.function.itrules", "match": "\\+[\\p{L}_][\\p{L}\\p{N}_-]*" },
+        { "name": "entity.name.function.itrules", "begin": "\\.\\.\\.\\[", "end": "\\]", "patterns": [{ "include": "#marks" }] },
+        { "name": "keyword.control.itrules", "match": "<<|>>" }
+      ]
+    }
+  }
+}

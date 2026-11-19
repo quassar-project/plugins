@@ -1,0 +1,24 @@
+dsl example
+use other.Example
+// def string Comment false 123
+/* multiline comment
+  "ignored" true */ def string title = "Hello\n\"world\"" // comment
+concept Catalog extends Component
+  has integer capacity = 120
+  boolean enabled = true
+  double price = -89.50
+  word missing = empty
+  date created = "2026-11-19"
+  resource file = "path\\file"
+  object value = false
+  time duration = 20ms
+  long ratio = 25%
+  instant now
+  sub facet abstract component terminal with into as on is
+  def description = """line one
+    /* remains string */ "Hello" \n
+  """
+  def unclosed = "until end of line
+  Product item-name
+  lower-Upper lower-def true-false
+  def Éxample = 42

@@ -1,0 +1,10 @@
+<list>
+  <option name="QUASSAR_TARA_KEYWORD"><value><option name="FOREGROUND" value="C586C0"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_STRING"><value><option name="FOREGROUND" value="ce9178"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_COMMENT"><value><option name="FOREGROUND" value="6A9955"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_NUMBER"><value><option name="FOREGROUND" value="b5cea8"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_TYPE"><value><option name="FOREGROUND" value="4EC9B0"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_STORAGE_TYPE"><value><option name="FOREGROUND" value="569cd6"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_CONSTANT"><value><option name="FOREGROUND" value="569cd6"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_CHARACTER_ESCAPE"><value><option name="FOREGROUND" value="d7ba7d"/><option name="FONT_TYPE" value="0"/></value></option>
+</list>

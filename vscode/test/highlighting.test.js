@@ -1,0 +1,54 @@
+const { test, before } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { Registry } = require('vscode-textmate');
+const oniguruma = require('vscode-oniguruma');
+
+let registry;
+before(async () => {
+  const wasm = fs.readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm'));
+  await oniguruma.loadWASM(wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength));
+  registry = new Registry({
+    onigLib: Promise.resolve({ createOnigScanner: patterns => new oniguruma.OnigScanner(patterns), createOnigString: text => new oniguruma.OnigString(text) }),
+    loadGrammar: async scope => JSON.parse(fs.readFileSync(path.join(__dirname, `../syntaxes/${scope === 'source.tara' ? 'tara' : 'itrules'}.tmLanguage.json`), 'utf8'))
+  });
+});
+
+test('Itrules preserves body text and colors the original categories', async () => {
+  const grammar = await registry.loadGrammar('source.itrules');
+  let state;
+  const scopes = (line) => {
+    const result = grammar.tokenizeLine(line, state);
+    state = result.ruleStack;
+    return result.tokens.map(t => [line.slice(t.startIndex, t.endIndex), t.scopes.join(' ')]);
+  };
+  const header = scopes('rule type(Person) and not attribute(hidden)');
+  assert.ok(header.some(([text, scope]) => text === 'rule' && scope.includes('keyword.control')));
+  assert.ok(header.some(([text, scope]) => text === 'not' && scope.includes('keyword.operator')));
+  const body = scopes('    public class $name+firstUpperCase { <<$children...[, ]>> $$ $<< $>> }');
+  assert.ok(body.some(([text, scope]) => text.includes('public class') && !scope.includes('keyword')));
+  assert.ok(body.some(([text, scope]) => text === '$name' && scope.includes('string.interpolated')));
+  assert.ok(body.some(([text, scope]) => text === '+firstUpperCase' && scope.includes('entity.name.function')));
+  assert.ok(body.some(([text, scope]) => text === '$$' && scope.includes('constant.character.escape')));
+  assert.ok(!scopes('    ~rule literal').some(([, scope]) => scope.includes('keyword.control')));
+});
+
+test('Tara handles multiline comments and strings without any metamodel', async () => {
+  const grammar = await registry.loadGrammar('source.tara');
+  const first = grammar.tokenizeLine('/* dsl ignored');
+  const second = grammar.tokenizeLine('still comment */', first.ruleStack);
+  assert.ok(second.tokens[0].scopes.includes('comment.block.tara'));
+  const third = grammar.tokenizeLine('def string title = "Hello" // comment', second.ruleStack);
+  const scopes = third.tokens.flatMap(t => t.scopes);
+  assert.ok(scopes.includes('keyword.control.tara'));
+  assert.ok(scopes.includes('storage.type.tara'));
+  assert.ok(scopes.includes('string.quoted.double.tara'));
+});
+
+test('Tara matches the shared IntelliJ highlighting corpus', async () => {
+  const parity = require('./tara-parity');
+  const actual = parity.spans(await registry.loadGrammar('source.tara'));
+  if (process.env.UPDATE_TARA_SCOPES === '1') fs.writeFileSync(parity.expected, actual);
+  assert.equal(actual, fs.readFileSync(parity.expected, 'utf8'));
+});

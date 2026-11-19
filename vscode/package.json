@@ -1,0 +1,76 @@
+{
+  "name": "quassar-java-sdk",
+  "displayName": "Quassar Java SDK",
+  "description": "Simple, DSL-independent Tara and Itrules syntax highlighting and file type icons.",
+  "version": "0.1.0",
+  "publisher": "quassar",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "quassar-tara",
+        "aliases": [
+          "Tara",
+          "Quassar"
+        ],
+        "extensions": [
+          ".tara"
+        ],
+        "configuration": "./tara-language.json",
+        "icon": {
+          "light": "./icons/tara.svg",
+          "dark": "./icons/tara_dark.svg"
+        }
+      },
+      {
+        "id": "itrules",
+        "aliases": [
+          "Itrules",
+          "ITRules"
+        ],
+        "extensions": [
+          ".itr"
+        ],
+        "configuration": "./itrules-language.json",
+        "icon": {
+          "light": "./icons/itrules.svg",
+          "dark": "./icons/itrules.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "quassar-tara",
+        "scopeName": "source.tara",
+        "path": "./syntaxes/tara.tmLanguage.json"
+      },
+      {
+        "language": "itrules",
+        "scopeName": "source.itrules",
+        "path": "./syntaxes/itrules.tmLanguage.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  }
+}

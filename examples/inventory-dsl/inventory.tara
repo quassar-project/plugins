@@ -1,0 +1,20 @@
+dsl inventory
+
+// Tara: the same highlighting works for every Quassar DSL.
+Catalog Workshop
+    title = "Workshop inventory"
+    enabled = true
+    capacity = 120
+
+    Product Keyboard
+        name = "Mechanical keyboard"
+        price = 89.50
+        quantity = 12
+
+    Product Monitor
+        name = "Studio display"
+        price = 249.00
+        quantity = 4
+
+/* Strings and comments are highlighted independently
+   of the language's metamodel. */

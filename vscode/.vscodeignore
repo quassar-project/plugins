@@ -1,0 +1,8 @@
+test/**
+node_modules/**
+node_modules/@vscode/**
+node_modules/vscode-textmate/**
+node_modules/vscode-oniguruma/**
+package-lock.json
+pom.xml
+**/*.test.js

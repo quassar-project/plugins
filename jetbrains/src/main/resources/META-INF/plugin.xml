@@ -1,0 +1,19 @@
+<idea-plugin>
+    <id>io.quassar.java-sdk</id>
+    <name>Quassar Java SDK</name>
+    <version>0.1.0</version>
+    <vendor>Quassar</vendor>
+    <description>Simple, DSL-independent Tara and Itrules highlighting and fixed vector file icons. No tool windows, menus or commands.</description>
+    <depends>com.intellij.modules.platform</depends>
+    <incompatible-with>io.intino.itrules.plugin</incompatible-with>
+    <extensions defaultExtensionNs="com.intellij">
+        <additionalTextAttributes scheme="Default" file="colorSchemes/QuassarTaraLight.xml"/>
+        <additionalTextAttributes scheme="Darcula" file="colorSchemes/QuassarTaraDark.xml"/>
+        <fileType name="Quassar Tara" language="Quassar Tara" extensions="tara"
+                  implementationClass="io.quassar.ide.TaraFileType" fieldName="INSTANCE"/>
+        <fileType name="Quassar Itrules" language="Quassar Itrules" extensions="itr"
+                  implementationClass="io.quassar.ide.ItrulesFileType" fieldName="INSTANCE"/>
+        <lang.syntaxHighlighterFactory language="Quassar Tara" implementationClass="io.quassar.ide.HighlighterFactory"/>
+        <lang.syntaxHighlighterFactory language="Quassar Itrules" implementationClass="io.quassar.ide.ItrulesHighlighterFactory"/>
+    </extensions>
+</idea-plugin>

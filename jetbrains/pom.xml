@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>io.quassar</groupId><artifactId>quassar-plugins</artifactId><version>0.1.0</version></parent>
+    <artifactId>jetbrains-plugin</artifactId>
+    <packaging>pom</packaging>
+    <name>Quassar JetBrains plugin</name>
+    <properties>
+        <intellij.build>263.7307.200</intellij.build>
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
+    <repositories>
+        <repository><id>jetbrains-releases</id><url>https://www.jetbrains.com/intellij-repository/releases</url></repository>
+        <repository><id>jetbrains-dependencies</id><url>https://packages.jetbrains.team/maven/p/ij/intellij-dependencies</url></repository>
+    </repositories>
+    <!-- Maven owns the IDE module model; Gradle owns plugin packaging and its sandbox.
+         These compile-only SDK jars must never be bundled in the plugin distribution.
+         Exclude the IDE's full runtime graph: only the API modules used here are needed. -->
+    <dependencies>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>core</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>core-ui</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>project-model</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>icons-api</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>editor-ui</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>ide</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>ide-core</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>lang-impl</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>util</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>util-ui</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>util-jdom</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>util-base</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>util-rt</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>extensions</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.jetbrains</groupId><artifactId>annotations</artifactId><version>26.1.0</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>2.4.21-RC</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-collections-immutable-jvm</artifactId><version>0.5.2</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.jetbrains.intellij.deps.kotlinx</groupId><artifactId>kotlinx-coroutines-core-jvm</artifactId><version>1.11.0-intellij-1</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+    </dependencies>
+    <build><plugins>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.11.0</version></plugin>
+    </plugins></build>
+    <profiles><profile><id>ide-plugins</id><build><plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+            <configuration><executable>${gradle.executable}</executable><workingDirectory>${project.basedir}</workingDirectory></configuration>
+            <executions>
+                <execution><id>test-plugin</id><phase>test</phase><goals><goal>exec</goal></goals><configuration><skip>${skipTests}</skip><arguments><argument>--no-daemon</argument><argument>test</argument></arguments></configuration></execution>
+                <execution><id>package-plugin</id><phase>package</phase><goals><goal>exec</goal></goals><configuration><arguments><argument>--no-daemon</argument><argument>buildPlugin</argument></arguments></configuration></execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId>
+            <executions><execution><id>attach-plugin</id><phase>package</phase><goals><goal>attach-artifact</goal></goals><configuration><artifacts><artifact><file>${project.basedir}/build/distributions/quassar-java-sdk-jetbrains-${project.version}.zip</file><type>zip</type></artifact></artifacts></configuration></execution></executions>
+        </plugin>
+    </plugins></build></profile></profiles>
+</project>

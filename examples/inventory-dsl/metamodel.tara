@@ -1,0 +1,6 @@
+dsl metta
+
+Concept Product
+    def string name
+    def double price
+    def integer quantity

@@ -1,0 +1,25 @@
+rule type(Product) and not attribute(hidden)
+    public class $name+firstUpperCase {
+        private final String name = "$name";
+        private final double price = $price;
+
+        <<$children...[, ]>>
+    }
+
+rule type(Product) and attribute(featured)
+    <article class="featured">
+        <h2>$name+firstUpperCase</h2>
+        <<$description>>
+        <span>$price</span>
+    </article>
+
+rule trigger(children)
+    $name+firstUpperCase
+
+rule type(Catalog) or trigger(summary)
+    $title
+    $product...[, ]
+
+rule trigger(escaped)
+    Literal dollar: $$
+    Literal delimiters: $<< and $>>
