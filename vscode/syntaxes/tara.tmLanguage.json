@@ -6,7 +6,7 @@
     { "name": "comment.block.tara", "begin": "/\\*", "end": "\\*/" },
     { "name": "string.quoted.triple.tara", "begin": "\"\"\"", "end": "\"\"\"" },
     { "name": "string.quoted.double.tara", "begin": "\"", "end": "\"|$", "patterns": [{ "name": "constant.character.escape.tara", "match": "\\\\." }] },
-    { "name": "keyword.control.tara", "match": "\\b(?:dsl|use|def|sub|facet|has|as|on|is|with|into|extends|concept|abstract|component|terminal)\\b" },
+    { "name": "keyword.control.tara", "match": "\\b(?:dsl|use|def|sub|facet|has|as|is|with|into|extends|concept|abstract|component|terminal)\\b" },
     { "name": "storage.type.tara", "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|object)\\b" },
     { "name": "constant.language.tara", "match": "\\b(?:true|false|empty)\\b" },
     { "name": "constant.numeric.tara", "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[a-zA-Z]+|%)?" },

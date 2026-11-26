@@ -12,7 +12,7 @@ public final class SimpleTokens {
     private static final Pattern ESCAPE = Pattern.compile("\\$(?:\\$|<<|>>|~)");
     private static final Pattern MARK = Pattern.compile("\\$(?:<[^>\\r\\n]+>)?" + NAME);
     private static final Pattern FORMAT = Pattern.compile("\\+" + NAME);
-    private static final Pattern KEYWORD = Pattern.compile("\\b(?:dsl|use|def|sub|facet|has|as|on|is|with|into|extends|concept|abstract|component|terminal)\\b", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern KEYWORD = Pattern.compile("\\b(?:dsl|use|def|sub|facet|has|as|is|with|into|extends|concept|abstract|component|terminal)\\b", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern STORAGE_TYPE = Pattern.compile("\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|object)\\b", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern TYPE = Pattern.compile("\\b\\p{Lu}[\\p{L}\\p{N}_-]*\\b", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern VALUE = Pattern.compile("\\b(?:true|false|empty)\\b", Pattern.UNICODE_CHARACTER_CLASS);
