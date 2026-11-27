@@ -1,7 +1,15 @@
-# Quassar Java SDK for VS Code
+# Quassar
 
-Simple Tara (`.tara`) and Itrules (`.itr`) highlighting with fixed SVG file icons. Tara uses a triangular pintadera, black in light themes and white in dark themes; Itrules uses its crown.
+Quassar is a platform for creating your own modeling languages and using them to describe the systems you build. It helps you turn the concepts and rules of your domain into clear, structured models.
 
-Install the VSIX and open a file. There are no panels, commands, menus, background executables, downloads or caches. Highlighting works offline and is independent of the DSL, metamodel and template output language. The active file icon theme controls whether language icons appear in the native Explorer; the extension does not change that theme.
+This plugin makes Quassar files easier to read and edit in your IDE.
 
-VS Code 1.96+ is required. Itrules artwork follows the original project; see `ITRULES-LICENSE`.
+- **Tara models:** Syntax highlighting for .tara files, including models written with languages created in Quassar.
+- **Itrules templates:** Syntax highlighting for .itr templates used to generate text and code.
+- **File icons:** Recognizable icons for your models and templates in the project explorer.
+
+Install the extension and open a `.tara` or `.itr` file. Highlighting works offline, with no configuration needed.
+
+Requires VS Code 1.96 or later. File icons follow your active file icon theme.
+
+Itrules artwork follows the original project; see `ITRULES-LICENSE`.

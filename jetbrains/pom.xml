@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent><groupId>io.quassar</groupId><artifactId>quassar-plugins</artifactId><version>0.1.0</version></parent>
+    <parent><groupId>io.quassar</groupId><artifactId>quassar-plugins</artifactId><version>0.1.1</version></parent>
     <artifactId>jetbrains-plugin</artifactId>
     <packaging>pom</packaging>
     <name>Quassar JetBrains plugin</name>
@@ -18,6 +18,7 @@
          These compile-only SDK jars must never be bundled in the plugin distribution.
          Exclude the IDE's full runtime graph: only the API modules used here are needed. -->
     <dependencies>
+        <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>lang</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
         <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>core</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
         <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>core-ui</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
         <dependency><groupId>com.jetbrains.intellij.platform</groupId><artifactId>project-model</artifactId><version>${intellij.build}</version><scope>provided</scope><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>

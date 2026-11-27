@@ -50,3 +50,16 @@ Install the VSIX through VS Code's **Install from VSIX**, or the ZIP through Int
 The tests run locally without launching editors: `npm test` checks the TextMate grammars and `./gradlew test` checks the Java lexer against the same Tara corpus. Open `examples/highlighting` or `examples/inventory-dsl` for visual samples; no server is needed.
 
 The Itrules crown follows the original Itrules artwork and colors, redrawn as clean vector geometry; its original license is bundled as `ITRULES-LICENSE`. Tara uses a compact original geometric rendering inspired by the supplied pintadera reference.
+
+## Plugin branding and distribution
+
+Version 0.1.0 uses the Quassar Q from Site as the plugin logo, with generous padding. VS Code includes a 256×256 PNG on a dark tile so it remains visible on both marketplace backgrounds. JetBrains includes 40×40 vector logos for light and dark themes. The editable vector sources are in `branding/`. Tara and Itrules file icons are independent of the plugin logo.
+
+Install the two packages separately:
+
+- VS Code: Extensions → `…` → **Install from VSIX…**, choose `vscode/quassar-java-sdk-0.1.0.vsix`.
+- IntelliJ IDEA / compatible JetBrains IDEs (2026.3+): Settings → Plugins → gear → **Install Plugin from Disk…**, choose `jetbrains/build/distributions/quassar-java-sdk-jetbrains-0.1.0.zip`, then restart if requested. Select the ZIP as-is.
+
+For marketplace distribution, upload the VSIX to the existing `quassar` publisher in Visual Studio Marketplace and upload the ZIP to JetBrains Marketplace. Packaging does not publish to either marketplace; the respective publisher accounts and JetBrains approval are required.
+
+JetBrains keeps Tara and Itrules editors free of diagnostic and spelling underlines; lexical syntax colors remain enabled. This applies only to Quassar file types.

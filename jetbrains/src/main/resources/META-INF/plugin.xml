@@ -1,12 +1,23 @@
 <idea-plugin>
     <id>io.quassar.java-sdk</id>
-    <name>Quassar Java SDK</name>
-    <version>0.1.0</version>
-    <vendor>Quassar</vendor>
-    <description>Simple, DSL-independent Tara and Itrules highlighting and fixed vector file icons. No tool windows, menus or commands.</description>
+    <name>Quassar</name>
+    <version>0.1.1</version>
+    <vendor url="https://github.com/quassar-project/plugins">Quassar</vendor>
+    <description><![CDATA[
+        <p>Quassar is a platform for creating your own modeling languages and using them to describe the systems you build. It helps you turn the concepts and rules of your domain into clear, structured models.</p>
+        <p>This plugin makes Quassar files easier to read and edit in your IDE.</p>
+        <ul>
+            <li><b>Tara models:</b> Syntax highlighting for .tara files, including models written with languages created in Quassar.</li>
+            <li><b>Itrules templates:</b> Syntax highlighting for .itr templates used to generate text and code.</li>
+            <li><b>File icons:</b> Recognizable icons for your models and templates in the project explorer.</li>
+        </ul>
+        <p>Install the plugin and open a .tara or .itr file. Highlighting works offline, with no configuration needed.</p>
+    ]]></description>
+    <change-notes>Version 0.1.0: Tara and Itrules highlighting, fixed file icons and Quassar branding with light/dark theme logos.</change-notes>
     <depends>com.intellij.modules.platform</depends>
     <incompatible-with>io.intino.itrules.plugin</incompatible-with>
     <extensions defaultExtensionNs="com.intellij">
+        <defaultHighlightingSettingProvider implementation="io.quassar.ide.QuassarHighlightingSettings"/>
         <additionalTextAttributes scheme="Default" file="colorSchemes/QuassarTaraLight.xml"/>
         <additionalTextAttributes scheme="Darcula" file="colorSchemes/QuassarTaraDark.xml"/>
         <fileType name="Quassar Tara" language="Quassar Tara" extensions="tara"

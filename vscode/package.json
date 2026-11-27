@@ -1,8 +1,8 @@
 {
   "name": "quassar-java-sdk",
-  "displayName": "Quassar Java SDK",
-  "description": "Simple, DSL-independent Tara and Itrules syntax highlighting and file type icons.",
-  "version": "0.1.0",
+  "displayName": "Quassar",
+  "description": "Work with Quassar models and templates in VS Code, with syntax highlighting and file icons for Tara and Itrules.",
+  "version": "0.1.1",
   "publisher": "quassar",
   "license": "MIT",
   "engines": {
@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "package": "vsce package --no-dependencies --allow-missing-repository"
+    "package": "vsce package --no-dependencies"
   },
   "contributes": {
     "languages": [
@@ -72,5 +72,26 @@
       "supported": true
     },
     "virtualWorkspaces": true
-  }
+  },
+  "icon": "icons/quassar.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quassar-project/plugins.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/quassar-project/plugins/issues"
+  },
+  "homepage": "https://github.com/quassar-project/plugins",
+  "galleryBanner": {
+    "color": "#1c1e20",
+    "theme": "dark"
+  },
+  "keywords": [
+    "tara",
+    "itrules",
+    "quassar",
+    "dsl",
+    "syntax highlighting"
+  ]
 }
