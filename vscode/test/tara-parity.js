@@ -5,6 +5,8 @@ const expected = fixture.replace('.tara', '.scopes.tsv');
 const categories = {
   'keyword.control.tara': 'KEYWORD', 'storage.type.tara': 'STORAGE_TYPE',
   'constant.language.tara': 'CONSTANT', 'constant.numeric.tara': 'NUMBER',
+  'punctuation.section.interpolation.begin.tara': 'INTERPOLATION',
+  'punctuation.section.interpolation.end.tara': 'INTERPOLATION',
   'entity.name.type.tara': 'TYPE', 'constant.character.escape.tara': 'CHARACTER_ESCAPE'
 };
 function spans(grammar) {

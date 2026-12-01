@@ -48,6 +48,42 @@ class PluginCoreTest {
             state = token.state();
         }
     }
+
+    @Test void highlightsScopesAndMessageExpressions() {
+        var result = tokens("def Layer source within Architecture Pipeline\nmessage = \"Value ${amount}; ${true and not false}; ${42}\"", false);
+        assertTrue(result.contains("KEYWORD:within"));
+        assertTrue(result.contains("INTERPOLATION:${"));
+        assertTrue(result.contains("INTERPOLATION:}"));
+        assertTrue(result.contains("TEXT:amount"));
+        assertTrue(result.contains("CONSTANT:true"));
+        assertTrue(result.contains("KEYWORD:and"));
+        assertTrue(result.contains("NUMBER:42"));
+    }
+    @Test void escapedMessageMarkersAndCommentsRemainLiteral() {
+        var result = tokens("message = \"$${amount}\"\n// ${name()} within\n", false);
+        assertTrue(result.contains("CHARACTER_ESCAPE:$${"));
+        assertFalse(result.stream().anyMatch(t -> t.startsWith("INTERPOLATION:")));
+    }
+    @Test void incompleteInterpolationRecoversOnTheNextLine() {
+        var result = tokens("message = \"bad ${count(\ndef string title = \"fine\"", false);
+        assertTrue(result.contains("STORAGE_TYPE:string"));
+        assertTrue(result.contains("STRING:\"fine\""));
+    }
+    @Test void lexerCanRestartAtEveryTokenInMessageExpressions() {
+        String text = "message = \"${count(components())}; literal $${name()}\"";
+        int state = 0;
+        for (int offset = 0; offset < text.length();) {
+            var token = SimpleTokens.next(text, offset, text.length(), state, false);
+            String suffix = text.substring(offset);
+            var restarted = SimpleTokens.next(suffix, 0, suffix.length(), state, false);
+            assertEquals(token.kind(), restarted.kind());
+            assertEquals(token.state(), restarted.state());
+            assertEquals(token.end() - offset, restarted.end());
+            assertTrue(token.end() > offset);
+            offset = token.end(); state = token.state();
+        }
+        assertEquals(0, state);
+    }
     private static java.util.List<String> tokens(String text, boolean itr) {
         var result = new ArrayList<String>();
         int state = 0;

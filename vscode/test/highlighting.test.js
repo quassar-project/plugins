@@ -52,3 +52,26 @@ test('Tara matches the shared IntelliJ highlighting corpus', async () => {
   if (process.env.UPDATE_TARA_SCOPES === '1') fs.writeFileSync(parity.expected, actual);
   assert.equal(actual, fs.readFileSync(parity.expected, 'utf8'));
 });
+
+for (const [label, line, expected] of [
+  ['scope declaration', 'def Layer source within Architecture Pipeline', [['within', 'keyword.control.tara'], ['Architecture', 'entity.name.type.tara']]],
+  ['interpolation', 'message = "Value ${amount}; ${count(components())}"', [['${', 'punctuation.section.interpolation.begin.tara'], ['}', 'punctuation.section.interpolation.end.tara'], ['amount', 'variable.other.tara']]],
+  ['expression constants', 'message = "${true and not false}; ${42}"', [['true', 'constant.language.tara'], ['and', 'keyword.control.tara'], ['42', 'constant.numeric.tara']]],
+  ['escaped interpolation', 'message = "literal $${amount}"', [['$${', 'constant.character.escape.tara']]],
+  ['ordinary text', 'message = "within"', [['within', 'string.quoted.double.tara']]],
+]) {
+  test(`Tara highlights ${label}`, async () => {
+    const grammar = await registry.loadGrammar('source.tara');
+    const tokens = grammar.tokenizeLine(line).tokens;
+    for (const [word, scope] of expected) {
+      assert.ok(tokens.some(t => line.slice(t.startIndex, t.endIndex).includes(word) && t.scopes.includes(scope)), `${word}: expected ${scope}`);
+    }
+  });
+}
+
+test('Tara resets an unfinished message expression at the next line', async () => {
+  const grammar = await registry.loadGrammar('source.tara');
+  const broken = grammar.tokenizeLine('message = "bad ${count(');
+  const recovered = grammar.tokenizeLine('def string title = "fine"', broken.ruleStack);
+  assert.ok(recovered.tokens.some(t => t.scopes.includes('storage.type.tara')));
+});

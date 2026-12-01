@@ -41,7 +41,7 @@ public class HighlighterFactory extends SyntaxHighlighterFactory {
                     case "TYPE" -> TARA_TYPE;
                     case "STORAGE_TYPE" -> TARA_STORAGE;
                     case "CONSTANT" -> TARA_CONSTANT;
-                    case "CHARACTER_ESCAPE" -> TARA_ESCAPE;
+                    case "CHARACTER_ESCAPE", "INTERPOLATION" -> TARA_ESCAPE;
                     default -> null;
                 });
             }

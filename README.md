@@ -1,6 +1,6 @@
 # Quassar Plugins
 
-Two independent modules provide lexical highlighting and fixed SVG file icons. There are no tool windows, commands, context menus, background services, Maven model discovery, downloads or logo caches.
+Two independent modules provide lexical highlighting, fixed SVG file icons and rich DSL documentation. Hover over a documented declaration to read it, scroll inside the popup, or choose **Open in new window** for the complete HTML. No Maven process or language server is required by the standalone plugins.
 
 - Every `.tara` file uses the generic Tara icon inspired by a triangular Canarian pintadera, black on light themes and white on dark themes.
 - Every `.itr` file uses the clean Itrules crown SVG. Template output stays plain regardless of its target language.
@@ -11,8 +11,8 @@ Both modules are registered in the root Maven reactor. Open this directory or re
 
 | Module | Build tools | Artifact |
 | --- | --- | --- |
-| `vscode` | Node.js 22+ and npm | `vscode/quassar-java-sdk-0.1.0.vsix` |
-| `jetbrains` | JDK 25 and included Gradle wrapper | `jetbrains/build/distributions/quassar-java-sdk-jetbrains-0.1.0.zip` |
+| `vscode` | Node.js 22+ and npm | `vscode/quassar-java-sdk-0.1.1.vsix` |
+| `jetbrains` | JDK 25 and included Gradle wrapper | `jetbrains/build/distributions/quassar-java-sdk-jetbrains-0.1.1.zip` |
 
 The JetBrains baseline is platform 2026.3 (build 263), compiled against IntelliJ IDEA. Use JDK 25 or its bundled JBR. Gradle downloads IntelliJ unless `-PplatformPath=/path/to/IntelliJ` is supplied.
 
@@ -57,9 +57,39 @@ Version 0.1.0 uses the Quassar Q from Site as the plugin logo, with generous pad
 
 Install the two packages separately:
 
-- VS Code: Extensions → `…` → **Install from VSIX…**, choose `vscode/quassar-java-sdk-0.1.0.vsix`.
-- IntelliJ IDEA / compatible JetBrains IDEs (2026.3+): Settings → Plugins → gear → **Install Plugin from Disk…**, choose `jetbrains/build/distributions/quassar-java-sdk-jetbrains-0.1.0.zip`, then restart if requested. Select the ZIP as-is.
+- VS Code: Extensions → `…` → **Install from VSIX…**, choose `vscode/quassar-java-sdk-0.1.1.vsix`.
+- IntelliJ IDEA / compatible JetBrains IDEs (2026.3+): Settings → Plugins → gear → **Install Plugin from Disk…**, choose `jetbrains/build/distributions/quassar-java-sdk-jetbrains-0.1.1.zip`, then restart if requested. Select the ZIP as-is.
 
 For marketplace distribution, upload the VSIX to the existing `quassar` publisher in Visual Studio Marketplace and upload the ZIP to JetBrains Marketplace. Packaging does not publish to either marketplace; the respective publisher accounts and JetBrains approval are required.
 
 JetBrains keeps Tara and Itrules editors free of diagnostic and spelling underlines; lexical syntax colors remain enabled. This applies only to Quassar file types.
+
+### Scoped references and constraint messages
+
+Both editors highlight `within` declarations and `${...}` expressions inside Tara strings:
+
+```tara
+def Layer source within Architecture Pipeline
+constraint Positive :: amount > 0
+    message = "${name()} requires a positive amount; received ${amount}"
+```
+
+Message expressions use the existing constraint expression language. Write `$${amount}`
+to display the literal `${amount}`. The compiler validates and evaluates messages;
+the editor extensions only provide highlighting and icons.
+
+## Rich documentation
+
+Write an HTML documentation line beginning with `!!` immediately above a concept,
+subtype, facet or property. Documentation is indexed from local Metta sources and
+from the M2 source configured in `io.quassar:maven-plugin` (`input-model` or
+`input/model`). Downloaded source ZIPs are cached outside the project; local edits
+are read again for each hover. VS Code downloads sources only in trusted workspaces.
+
+The native VS Code hover uses a Markdown adapter. Its **Open in new window** action
+shows the full HTML in a floating editor window when supported, otherwise in an
+independent editor. JetBrains uses its native documentation popup and opens a
+modeless documentation window, with JCEF when available. Tables, images, links,
+code and supported inline styles are retained; active content is removed.
+
+Open `examples/documentation` to preview a documented pipeline architecture.

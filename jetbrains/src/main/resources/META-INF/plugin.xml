@@ -9,14 +9,19 @@
         <ul>
             <li><b>Tara models:</b> Syntax highlighting for .tara files, including models written with languages created in Quassar.</li>
             <li><b>Itrules templates:</b> Syntax highlighting for .itr templates used to generate text and code.</li>
+            <li><b>DSL documentation:</b> Hover to read rich HTML documentation, scroll inside it, and open it in a separate window.</li>
             <li><b>File icons:</b> Recognizable icons for your models and templates in the project explorer.</li>
         </ul>
         <p>Install the plugin and open a .tara or .itr file. Highlighting works offline, with no configuration needed.</p>
     ]]></description>
     <change-notes>Version 0.1.0: Tara and Itrules highlighting, fixed file icons and Quassar branding with light/dark theme logos.</change-notes>
     <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="quassar-jcef.xml">com.intellij.modules.jcef</depends>
     <incompatible-with>io.intino.itrules.plugin</incompatible-with>
     <extensions defaultExtensionNs="com.intellij">
+        <lang.parserDefinition language="Quassar Tara" implementationClass="io.quassar.ide.TaraParserDefinition"/>
+        <lang.documentationProvider language="Quassar Tara" implementationClass="io.quassar.ide.TaraDocumentationProvider"/>
+        <postStartupActivity implementation="io.quassar.ide.DocumentationStartupActivity"/>
         <defaultHighlightingSettingProvider implementation="io.quassar.ide.QuassarHighlightingSettings"/>
         <additionalTextAttributes scheme="Default" file="colorSchemes/QuassarTaraLight.xml"/>
         <additionalTextAttributes scheme="Darcula" file="colorSchemes/QuassarTaraDark.xml"/>

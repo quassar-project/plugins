@@ -1,0 +1,12 @@
+dsl metta
+
+!! <h2>Pipeline architecture</h2><p>An architecture connects a sequence of processing stages.</p><table style="border-collapse:collapse;width:100%"><tr><td style="padding:16px;background-color:#315b7d;color:#fff">Input</td><td>→</td><td style="padding:16px;background-color:#486a3d;color:#fff">Encoder</td><td>→</td><td style="padding:16px;background-color:#734c75;color:#fff">Output</td></tr></table><h3>Example</h3><pre>Architecture pipeline&#10;    Stage input&#10;    Stage encoder&#10;    Stage output</pre><p>Hover over <code>Stage</code> to see its documentation.</p>
+Concept Architecture
+    !! <p>A short, human-readable description of this architecture.</p>
+    def string title
+    has:{1..*} Stage
+
+!! <h2>Processing stage</h2><p>A stage is one step in the architecture.</p><table><tr><th>Kind</th><th>Purpose</th></tr><tr><td>Input</td><td>Receives the data.</td></tr><tr><td>Encoder</td><td>Transforms its representation.</td></tr><tr><td>Output</td><td>Produces the result.</td></tr></table>
+Concept Stage as component
+    !! <p>The role of this stage in the pipeline.</p>
+    def word:{Input Encoder Output} kind

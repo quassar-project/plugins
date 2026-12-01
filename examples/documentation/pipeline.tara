@@ -1,0 +1,10 @@
+dsl pipeline
+
+Architecture example
+    title = "Documentation preview"
+    Stage input
+        kind = Input
+    Stage encoder
+        kind = Encoder
+    Stage output
+        kind = Output

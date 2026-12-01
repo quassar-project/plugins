@@ -22,3 +22,18 @@ concept Catalog extends Component
   Product item-name
   lower-Upper lower-def true-false
   def Éxample = 42
+
+def Layer source within Architecture Pipeline
+constraint Positive :: amount > 0
+  message = "Value ${amount}; ${name()}; ${count(components())}; literal $${amount}"
+  message = "${count(all(components(), child -> name(child) is \"first}\"))}"
+  message = "${true and not false}; ${Layer}; ${12}"
+  message = "broken ${count(
+  def string recovered = "fine"
+// ${name()} within
+/* ${amount} within */
+def string ordinary = "within"
+def string triple = """${literal} within"""
+
+!! <h2>Architecture</h2><table><tr><td>Layer</td></tr></table>
+Concept Architecture
