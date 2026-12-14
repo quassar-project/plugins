@@ -75,3 +75,13 @@ test('Tara resets an unfinished message expression at the next line', async () =
   const recovered = grammar.tokenizeLine('def string title = "fine"', broken.ruleStack);
   assert.ok(recovered.tokens.some(t => t.scopes.includes('storage.type.tara')));
 });
+
+
+test('Tara treats use as an ordinary identifier', async () => {
+  const grammar = await registry.loadGrammar('source.tara');
+  const line = 'def boolean use = true';
+  const index = line.indexOf('use');
+  const token = grammar.tokenizeLine(line).tokens.find(t => t.startIndex <= index && t.endIndex > index);
+  assert.ok(token);
+  assert.ok(!token.scopes.some(scope => scope.startsWith('keyword.')));
+});

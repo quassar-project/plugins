@@ -95,7 +95,7 @@ public final class DocumentationIndex {
         List<String[]> stack = new ArrayList<>();
         for (String current : masked.substring(0, end).split("\\r?\\n")) {
             var m = pattern.matcher(current);
-            if (!m.find() || Set.of("dsl", "use", "has", "def", "constraint", "message").contains(m.group(2))) continue;
+            if (!m.find() || Set.of("dsl", "has", "def", "constraint", "message").contains(m.group(2))) continue;
             int indent = m.group(1).replace("\t", "    ").length();
             while (!stack.isEmpty() && Integer.parseInt(stack.getLast()[0]) >= indent) stack.removeLast();
             stack.add(new String[]{String.valueOf(indent), m.group(2), current});

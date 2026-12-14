@@ -85,7 +85,7 @@ class DocumentationIndex {
     const typePattern = new RegExp(`^(\\s*)(${NAME}(?:\\.${NAME})*)(?:\\s|\\(|$)`, 'u');
     for (const textLine of masked.slice(0, end).split(/\r?\n/)) {
       const m = typePattern.exec(textLine);
-      if (!m || /^(dsl|use|has|def|constraint|message)$/.test(m[2])) continue;
+      if (!m || /^(dsl|has|def|constraint|message)$/.test(m[2])) continue;
       const indent = m[1].replace(/\t/g, '    ').length;
       while (stack.length && stack.at(-1).indent >= indent) stack.pop();
       const facets = textLine.split(/\bis\s+/)[1]?.match(new RegExp(NAME, 'gu')) || [];

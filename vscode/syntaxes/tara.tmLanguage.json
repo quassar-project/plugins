@@ -60,7 +60,7 @@
             },
             {
               "name": "keyword.control.tara",
-              "match": "\\b(?:dsl|use|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
+              "match": "\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
             },
             {
               "name": "storage.type.tara",
@@ -92,7 +92,7 @@
     },
     {
       "name": "keyword.control.tara",
-      "match": "\\b(?:dsl|use|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
+      "match": "\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
     },
     {
       "name": "storage.type.tara",

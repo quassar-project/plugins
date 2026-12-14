@@ -2,7 +2,7 @@
   "name": "quassar-java-sdk",
   "displayName": "Quassar",
   "description": "Syntax highlighting, file icons and rich DSL documentation for Tara and Itrules in Quassar projects.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "quassar",
   "license": "MIT",
   "engines": {

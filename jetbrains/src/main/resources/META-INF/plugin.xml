@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.quassar.java-sdk</id>
     <name>Quassar</name>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
     <vendor url="https://github.com/quassar-project/plugins">Quassar</vendor>
     <description><![CDATA[
         <p>Quassar is a platform for creating your own modeling languages and using them to describe the systems you build. It helps you turn the concepts and rules of your domain into clear, structured models.</p>

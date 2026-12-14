@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PluginCoreTest {
+    @Test void useIsAnOrdinaryIdentifier() {
+        var token = SimpleTokens.next("use", 0, 3, 0, false);
+        assertEquals(SimpleTokens.Kind.TEXT, token.kind());
+    }
+
     @Test void itrHighlightsMarksAndFormattersButLeavesTargetLanguageAlone() {
         String text = "rule type(Person) and not attribute(hidden)\n    public class $name+firstUpperCase { <<$children...[, ]>> $$ }\n    ~rule literal\n";
         var tokens = tokens(text, true);

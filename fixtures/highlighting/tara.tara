@@ -1,5 +1,5 @@
 dsl example
-use other.Example
+def boolean use = true
 // def string Comment false 123
 /* multiline comment
   "ignored" true */ def string title = "Hello\n\"world\"" // comment
