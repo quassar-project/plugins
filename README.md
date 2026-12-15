@@ -78,6 +78,18 @@ Message expressions use the existing constraint expression language. Write `$${a
 to display the literal `${amount}`. The compiler validates and evaluates messages;
 the editor extensions only provide highlighting and icons.
 
+### Symbolic formulas
+
+Tara highlighting distinguishes `lambda` properties, parameter declarations and defaults,
+function calls, `self` members, variables, scientific numbers and symbolic operators.
+This includes `->`, `::`, `:=`, `==`, `!=`, `gt`, `lt`, `get`, `let`, `×`, `@`, `:` and postfix `!`.
+Bare zero-argument formulas and semicolon-separated functions are highlighted too.
+
+The categories follow Quassar's formula highlighting and use the editor's syntax colors.
+This remains lexical highlighting: parameter references in a body use the variable color;
+name resolution and validation belong to the language server/compiler. Open
+`examples/highlighting/formulas.tara` to preview both models and Metta defaults.
+
 ## Rich documentation
 
 Write an HTML documentation line beginning with `!!` immediately above a concept,

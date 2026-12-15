@@ -37,3 +37,16 @@ def string triple = """${literal} within"""
 
 !! <h2>Architecture</h2><table><tr><td>Layer</td></tr></table>
 Concept Architecture
+
+def lambda total = (amount, fee = 2) -> self.rate * amount + fee
+forward = (x) -> sigmoid.forward(projection.forward(x)) + sin(pi)
+product = (x, y) -> x × y @ self.weights : 2 + x! % 3 ^ 2
+valid = (x) -> !(x gt 0 && x let 10) || x := 2; () -> first :: second
+epsilon = 1e-3 + 2.5E+4
+constant = self.scale + pi
+functions = (x) -> exp(-x); (y) -> sqrt(y) + cos(y)
+// forward = (x) -> sin(x)
+!! def lambda f = self.value
+label = "self.rate * sin(x)"
+forward = (x) -> sin(
+Concept Product

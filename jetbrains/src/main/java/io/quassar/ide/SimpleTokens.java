@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 /** A lexical highlighter only. Template body text is deliberately left untouched. */
 public final class SimpleTokens {
-    public enum Kind { TEXT, KEYWORD, STRING, FORMATTER, COMMENT, NUMBER, TYPE, STORAGE_TYPE, CONSTANT, CHARACTER_ESCAPE, INTERPOLATION }
+    public enum Kind { TEXT, KEYWORD, STRING, FORMATTER, COMMENT, NUMBER, TYPE, STORAGE_TYPE, CONSTANT, CHARACTER_ESCAPE, INTERPOLATION, OPERATOR, FUNCTION, PROPERTY, VARIABLE, PARAMETER }
     public record Token(int end, int state, Kind kind) {}
     private static final String NAME = "[\\p{L}_][\\p{L}\\p{N}_-]*";
     private static final Pattern RULE = Pattern.compile("(?m)^rule\\b");
@@ -13,10 +13,39 @@ public final class SimpleTokens {
     private static final Pattern MARK = Pattern.compile("\\$(?:<[^>\\r\\n]+>)?" + NAME);
     private static final Pattern FORMAT = Pattern.compile("\\+" + NAME);
     private static final Pattern KEYWORD = Pattern.compile("\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b", Pattern.UNICODE_CHARACTER_CLASS);
-    private static final Pattern STORAGE_TYPE = Pattern.compile("\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource)\\b", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern STORAGE_TYPE = Pattern.compile("\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|lambda)\\b", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern TYPE = Pattern.compile("\\b\\p{Lu}[\\p{L}\\p{N}_-]*\\b", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern VALUE = Pattern.compile("\\b(?:true|false|empty)\\b", Pattern.UNICODE_CHARACTER_CLASS);
-    private static final Pattern NUMBER = Pattern.compile("(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[a-zA-Z]+|%)?", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern NUMBER = Pattern.compile("(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?:[a-zA-Z]+|%)?", Pattern.UNICODE_CHARACTER_CLASS);
+
+    private static final String EXPRESSION_NAME = "[\\p{L}_][\\p{L}\\p{N}_]*";
+    private static final Pattern FUNCTION = Pattern.compile(EXPRESSION_NAME + "(?=\\s*\\()");
+    private static final Pattern PROPERTY = Pattern.compile(EXPRESSION_NAME + "(?=\\s*=(?!=))");
+    private static final Pattern SELF = Pattern.compile("self\\b");
+    private static final Pattern PARAMETER_TAIL = Pattern.compile(EXPRESSION_NAME + "[^()\\r\\n]*\\)\\s*->");
+    private static final Pattern IDENTIFIER = Pattern.compile(EXPRESSION_NAME);
+    private static final Pattern SYMBOL = Pattern.compile("->|::|:=|==|!=|>=|<=|&&|\\|\\||[+*/%^!×@=:\\[\\]{}(),.;<>-]");
+    private static final Pattern WORD_OPERATOR = Pattern.compile("\\b(?:gt|lt|get|let|and|or|not|is|in|like|matches)\\b|\\bstarts\\s+with\\b", Pattern.UNICODE_CHARACTER_CLASS);
+
+    private static boolean expression(CharSequence text, int offset) {
+        int start = offset;
+        while (start > 0 && text.charAt(start - 1) != '\n' && text.charAt(start - 1) != '\r') start--;
+        boolean quoted = false;
+        for (int i = start; i < offset; i++) {
+            char c = text.charAt(i);
+            if (quoted && c == '\\') { i++; continue; }
+            if (c == '"') quoted = !quoted;
+            if (!quoted && c == '=') return true;
+        }
+        return false;
+    }
+
+    private static boolean parameter(CharSequence text, int offset, int end) {
+        int previous = offset - 1;
+        while (previous >= 0 && (text.charAt(previous) == ' ' || text.charAt(previous) == '\t')) previous--;
+        if (previous < 0 || "(,".indexOf(text.charAt(previous)) < 0) return false;
+        return PARAMETER_TAIL.matcher(text).region(offset, end).lookingAt();
+    }
 
     public static Token next(CharSequence text, int offset, int end, int state, boolean itr) {
         int n;
@@ -55,6 +84,9 @@ public final class SimpleTokens {
                 if (c == '}') return new Token(offset + 1, 4, Kind.INTERPOLATION);
                 if (c == '"') return new Token(offset + 1, 0, Kind.STRING);
                 if (at(text, offset, end, "\\\"")) return new Token(offset + 2, 6, Kind.STRING);
+                if ((n = match(FUNCTION, text, offset, end)) > 0) return new Token(n, 5, Kind.FUNCTION);
+                if ((n = match(SYMBOL, text, offset, end)) > 0) return new Token(n, 5, Kind.OPERATOR);
+                if (match(SELF, text, offset, end) > 0) return new Token(offset + 4, 5, Kind.KEYWORD);
                 if ((n = match(KEYWORD, text, offset, end)) > 0) return new Token(n, 5, Kind.KEYWORD);
                 if ((n = match(VALUE, text, offset, end)) > 0) return new Token(n, 5, Kind.CONSTANT);
                 if ((n = match(STORAGE_TYPE, text, offset, end)) > 0) return new Token(n, 5, Kind.STORAGE_TYPE);
@@ -63,7 +95,7 @@ public final class SimpleTokens {
                 n = offset + 1;
                 if (Character.isLetterOrDigit(c) || c == '_')
                     while (n < end && (Character.isLetterOrDigit(text.charAt(n)) || text.charAt(n) == '_' || text.charAt(n) == '-')) n++;
-                return new Token(n, 5, Kind.TEXT);
+                return new Token(n, 5, Character.isLetter(c) || c == '_' ? Kind.PROPERTY : Kind.TEXT);
             }
             if (state == 2 || (state != 4 && at(text, offset, end, "/*"))) return until(text, offset, end, state == 2 ? offset : offset + 2, "*/", 2, Kind.COMMENT);
             if (state == 3 || (state != 4 && at(text, offset, end, "\"\"\""))) return until(text, offset, end, state == 3 ? offset : offset + 3, "\"\"\"", 3, Kind.STRING);
@@ -93,11 +125,24 @@ public final class SimpleTokens {
                 }
                 return new Token(offset + 1, 0, Kind.TEXT);
             }
+            boolean formula = expression(text, offset);
+            if (formula && (n = match(IDENTIFIER, text, offset, end)) > 0 && parameter(text, offset, end)) return new Token(n, 0, Kind.PARAMETER);
+            if ((n = match(PROPERTY, text, offset, end)) > 0) return new Token(n, 0, Kind.PROPERTY);
+            if (formula && (n = match(WORD_OPERATOR, text, offset, end)) > 0) return new Token(n, 0, Kind.OPERATOR);
+            if (formula && (n = match(FUNCTION, text, offset, end)) > 0) return new Token(n, 0, Kind.FUNCTION);
+            if (match(SELF, text, offset, end) > 0) return new Token(offset + 4, 0, Kind.KEYWORD);
             if ((n = match(KEYWORD, text, offset, end)) > 0) return new Token(n, 0, Kind.KEYWORD);
-            if ((n = match(VALUE, text, offset, end)) > 0) return new Token(n, 0, Kind.CONSTANT);
+            if ((n = match(VALUE, text, offset, end)) > 0) return new Token(n, 0, formula ? Kind.KEYWORD : Kind.CONSTANT);
             if ((n = match(STORAGE_TYPE, text, offset, end)) > 0) return new Token(n, 0, Kind.STORAGE_TYPE);
-            if ((n = match(TYPE, text, offset, end)) > 0) return new Token(n, 0, Kind.TYPE);
+            if (!formula && (n = match(TYPE, text, offset, end)) > 0) return new Token(n, 0, Kind.TYPE);
             if ((n = match(NUMBER, text, offset, end)) > 0) return new Token(n, 0, Kind.NUMBER);
+            if ((n = match(FUNCTION, text, offset, end)) > 0) return new Token(n, 0, Kind.FUNCTION);
+            if ((n = match(SYMBOL, text, offset, end)) > 0) return new Token(n, 0, Kind.OPERATOR);
+            if (formula && (n = match(IDENTIFIER, text, offset, end)) > 0) {
+                Kind kind = offset > 0 && text.charAt(offset - 1) == '.' ? Kind.PROPERTY : Kind.VARIABLE;
+                return new Token(n, 0, kind);
+            }
+
         }
         n = offset + 1;
         if (itr && state == 0 && text.charAt(offset) != '\n' && text.charAt(offset) != '\r') {

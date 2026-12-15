@@ -7,4 +7,9 @@
   <option name="QUASSAR_TARA_STORAGE_TYPE"><value><option name="FOREGROUND" value="0000ff"/><option name="FONT_TYPE" value="0"/></value></option>
   <option name="QUASSAR_TARA_CONSTANT"><value><option name="FOREGROUND" value="0000ff"/><option name="FONT_TYPE" value="0"/></value></option>
   <option name="QUASSAR_TARA_CHARACTER_ESCAPE"><value><option name="FOREGROUND" value="EE0000"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_OPERATOR"><value><option name="FOREGROUND" value="AF00DB"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_FUNCTION"><value><option name="FOREGROUND" value="795E26"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_PROPERTY"><value><option name="FOREGROUND" value="001080"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_VARIABLE"><value><option name="FOREGROUND" value="001080"/><option name="FONT_TYPE" value="0"/></value></option>
+  <option name="QUASSAR_TARA_PARAMETER"><value><option name="FOREGROUND" value="001080"/><option name="FONT_TYPE" value="0"/></value></option>
 </list>

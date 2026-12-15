@@ -26,6 +26,11 @@ public class HighlighterFactory extends SyntaxHighlighterFactory {
     private static final TextAttributesKey TARA_STORAGE = tara("STORAGE_TYPE", DefaultLanguageHighlighterColors.KEYWORD);
     private static final TextAttributesKey TARA_CONSTANT = tara("CONSTANT", DefaultLanguageHighlighterColors.KEYWORD);
     private static final TextAttributesKey TARA_ESCAPE = tara("CHARACTER_ESCAPE", DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE);
+    private static final TextAttributesKey TARA_OPERATOR = tara("OPERATOR", DefaultLanguageHighlighterColors.OPERATION_SIGN);
+    private static final TextAttributesKey TARA_FUNCTION = tara("FUNCTION", DefaultLanguageHighlighterColors.FUNCTION_CALL);
+    private static final TextAttributesKey TARA_PROPERTY = tara("PROPERTY", DefaultLanguageHighlighterColors.INSTANCE_FIELD);
+    private static final TextAttributesKey TARA_VARIABLE = tara("VARIABLE", DefaultLanguageHighlighterColors.LOCAL_VARIABLE);
+    private static final TextAttributesKey TARA_PARAMETER = tara("PARAMETER", DefaultLanguageHighlighterColors.PARAMETER);
     protected boolean itr() { return false; }
     @Override public @NotNull SyntaxHighlighter getSyntaxHighlighter(Project project, VirtualFile file) {
         boolean itr = itr();
@@ -39,6 +44,11 @@ public class HighlighterFactory extends SyntaxHighlighterFactory {
                     case "COMMENT" -> TARA_COMMENT;
                     case "NUMBER" -> TARA_NUMBER;
                     case "TYPE" -> TARA_TYPE;
+                    case "OPERATOR" -> TARA_OPERATOR;
+                    case "FUNCTION" -> TARA_FUNCTION;
+                    case "PROPERTY" -> TARA_PROPERTY;
+                    case "VARIABLE" -> TARA_VARIABLE;
+                    case "PARAMETER" -> TARA_PARAMETER;
                     case "STORAGE_TYPE" -> TARA_STORAGE;
                     case "CONSTANT" -> TARA_CONSTANT;
                     case "CHARACTER_ESCAPE", "INTERPOLATION" -> TARA_ESCAPE;

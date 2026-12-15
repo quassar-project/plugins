@@ -55,7 +55,7 @@ test('Tara matches the shared IntelliJ highlighting corpus', async () => {
 
 for (const [label, line, expected] of [
   ['scope declaration', 'def Layer source within Architecture Pipeline', [['within', 'keyword.control.tara'], ['Architecture', 'entity.name.type.tara']]],
-  ['interpolation', 'message = "Value ${amount}; ${count(components())}"', [['${', 'punctuation.section.interpolation.begin.tara'], ['}', 'punctuation.section.interpolation.end.tara'], ['amount', 'variable.other.tara']]],
+  ['interpolation', 'message = "Value ${amount}; ${count(components())}"', [['${', 'punctuation.section.interpolation.begin.tara'], ['}', 'punctuation.section.interpolation.end.tara'], ['amount', 'variable.other.property.tara']]],
   ['expression constants', 'message = "${true and not false}; ${42}"', [['true', 'constant.language.tara'], ['and', 'keyword.control.tara'], ['42', 'constant.numeric.tara']]],
   ['escaped interpolation', 'message = "literal $${amount}"', [['$${', 'constant.character.escape.tara']]],
   ['ordinary text', 'message = "within"', [['within', 'string.quoted.double.tara']]],
@@ -94,4 +94,41 @@ test('object is not advertised as a property type', async () => {
   const token = result.tokens.find(t => t.startIndex <= line.indexOf('object') && t.endIndex > line.indexOf('object'));
   assert.ok(token);
   assert.ok(token.scopes.every(scope => !scope.startsWith('storage.type')));
+});
+
+
+for (const [label, line, expected] of [
+  ['lambda declaration', 'def lambda total = (amount, fee = 2) -> self.rate * amount + fee', [
+    ['lambda','storage.type.tara'], ['total','variable.other.property.tara'],
+    ['amount','variable.parameter.tara'], ['fee','variable.parameter.tara'],
+    ['self','keyword.control.tara'], ['rate','variable.other.property.tara'],
+    ['->','keyword.operator.tara'], ['*','keyword.operator.tara']]],
+  ['function calls', 'forward = (x) -> sigmoid.forward(projection.forward(x)) + sin(pi)', [
+    ['forward','entity.name.function.tara'], ['sin','entity.name.function.tara'], ['pi','variable.other.tara']]],
+  ['symbolic operators', 'forward = (x, y) -> x × y @ self.weights : 2 + x! % 3 ^ 2', [
+    ['×','keyword.operator.tara'], ['@','keyword.operator.tara'], [':','keyword.operator.tara'],
+    ['!','keyword.operator.tara'], ['%','keyword.operator.tara'], ['^','keyword.operator.tara']]],
+  ['comparisons and composition', 'valid = (x) -> !(x gt 0 && x let 10) || x := 2; () -> first :: second', [
+    ['gt','keyword.operator.tara'], ['let','keyword.operator.tara'], ['&&','keyword.operator.tara'],
+    [':=','keyword.operator.tara'], ['::','keyword.operator.tara'], [';','keyword.operator.tara']]],
+  ['scientific numbers', 'epsilon = 1e-3 + 2.5E+4', [['1e-3','constant.numeric.tara'], ['2.5E+4','constant.numeric.tara']]],
+]) {
+  test(`Tara formula coloring: ${label}`, async () => {
+    const grammar = await registry.loadGrammar('source.tara');
+    const tokens = grammar.tokenizeLine(line).tokens;
+    for (const [word, scope] of expected)
+      assert.ok(tokens.some(t => line.slice(t.startIndex,t.endIndex) === word && t.scopes.includes(scope)), `${word}: expected ${scope}`);
+  });
+}
+
+test('formula colors do not leak into strings, comments or the next declaration', async () => {
+  const grammar = await registry.loadGrammar('source.tara');
+  for (const line of ['// forward = (x) -> sin(x)', '!! def lambda f = self.value', 'label = "self.rate * sin(x)"']) {
+    const tokens = grammar.tokenizeLine(line).tokens;
+    assert.ok(!tokens.some(t => t.scopes.includes('entity.name.function.tara')));
+  }
+  const broken = grammar.tokenizeLine('forward = (x) -> sin(');
+  const next = grammar.tokenizeLine('Concept Product', broken.ruleStack);
+  assert.ok(next.tokens.some(t => t.scopes.includes('entity.name.type.tara')));
+  assert.ok(!next.tokens.some(t => t.scopes.includes('variable.other.tara')));
 });

@@ -59,12 +59,22 @@
               ]
             },
             {
+              "include": "#calls"
+            },
+            {
+              "include": "#operators"
+            },
+            {
+              "name": "keyword.control.tara",
+              "match": "\\bself\\b"
+            },
+            {
               "name": "keyword.control.tara",
               "match": "\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
             },
             {
               "name": "storage.type.tara",
-              "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource)\\b"
+              "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|lambda)\\b"
             },
             {
               "name": "constant.language.tara",
@@ -79,7 +89,7 @@
               "match": "\\b\\p{Lu}[\\p{L}\\p{N}_-]*\\b"
             },
             {
-              "name": "variable.other.tara",
+              "name": "variable.other.property.tara",
               "match": "[\\p{L}_][\\p{L}\\p{N}_-]*"
             }
           ]
@@ -91,12 +101,25 @@
       ]
     },
     {
+      "name": "variable.other.property.tara",
+      "match": "[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*=(?!=))"
+    },
+    {
+      "begin": "(?<==)(?!=)",
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    {
       "name": "keyword.control.tara",
       "match": "\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
     },
     {
       "name": "storage.type.tara",
-      "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource)\\b"
+      "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|lambda)\\b"
     },
     {
       "name": "constant.language.tara",
@@ -104,11 +127,185 @@
     },
     {
       "name": "constant.numeric.tara",
-      "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[a-zA-Z]+|%)?"
+      "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?:[a-zA-Z]+|%)?"
     },
     {
       "name": "entity.name.type.tara",
       "match": "\\b\\p{Lu}[\\p{L}\\p{N}_-]*\\b"
+    },
+    {
+      "name": "keyword.control.tara",
+      "match": "\\bself\\b"
+    },
+    {
+      "include": "#calls"
+    },
+    {
+      "include": "#operators"
     }
-  ]
+  ],
+  "repository": {
+    "calls": {
+      "name": "entity.name.function.tara",
+      "match": "[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()"
+    },
+    "operators": {
+      "name": "keyword.operator.tara",
+      "match": "->|::|:=|==|!=|>=|<=|&&|\\|\\||[+*/%^!×@=:\\[\\]{}(),.;<>-]"
+    },
+    "parameters": {
+      "begin": "\\((?=[^()\\r\\n]*\\)\\s*->)",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.operator.tara"
+        }
+      },
+      "end": "\\)(?=\\s*->)",
+      "endCaptures": {
+        "0": {
+          "name": "keyword.operator.tara"
+        }
+      },
+      "patterns": [
+        {
+          "name": "variable.parameter.tara",
+          "match": "(?<=[(,])\\s*\\K[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.tara",
+          "begin": "!!",
+          "end": "$"
+        },
+        {
+          "name": "comment.line.double-slash.tara",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.tara",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "string.quoted.triple.tara",
+          "begin": "\"\"\"",
+          "end": "\"\"\""
+        },
+        {
+          "name": "string.quoted.double.tara",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.tara",
+              "match": "\\$\\$\\{"
+            },
+            {
+              "name": "meta.interpolation.tara",
+              "begin": "\\$\\{",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.begin.tara"
+                }
+              },
+              "end": "\\}|(?=\"|$)",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.end.tara"
+                }
+              },
+              "contentName": "meta.embedded.expression.tara",
+              "patterns": [
+                {
+                  "name": "string.quoted.double.interpolation.tara",
+                  "begin": "\\\\\"",
+                  "end": "\\\\\"|(?=$)",
+                  "patterns": [
+                    {
+                      "name": "constant.character.escape.tara",
+                      "match": "\\\\\\\\(?:\\\\\"|\\\\\\\\)?"
+                    }
+                  ]
+                },
+                {
+                  "include": "#calls"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "name": "keyword.control.tara",
+                  "match": "\\bself\\b"
+                },
+                {
+                  "name": "keyword.control.tara",
+                  "match": "\\b(?:dsl|def|sub|facet|has|as|is|with|within|constraint|and|or|not|in|like|matches|into|extends|concept|abstract|component|terminal)\\b"
+                },
+                {
+                  "name": "storage.type.tara",
+                  "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|lambda)\\b"
+                },
+                {
+                  "name": "constant.language.tara",
+                  "match": "\\b(?:true|false|empty)\\b"
+                },
+                {
+                  "name": "constant.numeric.tara",
+                  "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[a-zA-Z]+|%)?"
+                },
+                {
+                  "name": "entity.name.type.tara",
+                  "match": "\\b\\p{Lu}[\\p{L}\\p{N}_-]*\\b"
+                },
+                {
+                  "name": "variable.other.property.tara",
+                  "match": "[\\p{L}_][\\p{L}\\p{N}_-]*"
+                }
+              ]
+            },
+            {
+              "name": "constant.character.escape.tara",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "keyword.control.tara",
+          "match": "\\b(?:self|true|false|empty)\\b"
+        },
+        {
+          "name": "keyword.operator.tara",
+          "match": "\\b(?:gt|lt|get|let|and|or|not|is|in|like|matches)\\b|\\bstarts\\s+with\\b"
+        },
+        {
+          "include": "#parameters"
+        },
+        {
+          "name": "constant.numeric.tara",
+          "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?:[a-zA-Z]+|%)?"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "name": "variable.other.property.tara",
+          "match": "(?<=\\.)[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "name": "variable.other.tara",
+          "match": "[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    }
+  }
 }

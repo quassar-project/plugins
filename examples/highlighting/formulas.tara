@@ -1,0 +1,25 @@
+// Formula highlighting preview: no metamodel or server required.
+dsl pricing
+
+Operation discount
+    rate = 0.85
+    apply = (amount, fee = 0) -> amount * self.rate + fee
+
+Operation tax
+    rate = 0.21
+    apply = (amount) -> amount * (1 + self.rate)
+
+Operation checkout
+    total = (amount) -> tax.apply(discount.apply(amount))
+    acceptable = (amount) -> amount gt 0 && amount let 1000
+    adjustments = (amount) -> amount : 2; (amount) -> amount + 1
+    epsilon = 1e-3
+    description = "Formulas such as sin(x) remain text here."
+
+// Metta declarations use the same type and expression colors.
+Concept Calculation
+    def lambda formula = (x, y = 2) -> sqrt(x ^ 2 + y ^ 2)
+    def lambda valid = (x) -> !(x := 0) && x != 1
+    def lambda product = (x, y) -> x × y @ self.weights
+    def lambda permutation = (n) -> n!
+    def lambda pipeline = first :: second

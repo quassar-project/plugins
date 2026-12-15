@@ -3,7 +3,9 @@ const path = require('node:path');
 const fixture = path.resolve(__dirname, '../../fixtures/highlighting/tara.tara');
 const expected = fixture.replace('.tara', '.scopes.tsv');
 const categories = {
-  'keyword.control.tara': 'KEYWORD', 'storage.type.tara': 'STORAGE_TYPE',
+  'keyword.operator.tara': 'OPERATOR', 'entity.name.function.tara': 'FUNCTION',
+  'variable.parameter.tara': 'PARAMETER', 'variable.other.property.tara': 'PROPERTY',
+  'variable.other.tara': 'VARIABLE', 'keyword.control.tara': 'KEYWORD', 'storage.type.tara': 'STORAGE_TYPE',
   'constant.language.tara': 'CONSTANT', 'constant.numeric.tara': 'NUMBER',
   'punctuation.section.interpolation.begin.tara': 'INTERPOLATION',
   'punctuation.section.interpolation.end.tara': 'INTERPOLATION',

@@ -63,7 +63,7 @@ class PluginCoreTest {
         assertTrue(result.contains("KEYWORD:within"));
         assertTrue(result.contains("INTERPOLATION:${"));
         assertTrue(result.contains("INTERPOLATION:}"));
-        assertTrue(result.contains("TEXT:amount"));
+        assertTrue(result.contains("PROPERTY:amount"));
         assertTrue(result.contains("CONSTANT:true"));
         assertTrue(result.contains("KEYWORD:and"));
         assertTrue(result.contains("NUMBER:42"));
@@ -92,6 +92,23 @@ class PluginCoreTest {
             offset = token.end(); state = token.state();
         }
         assertEquals(0, state);
+    }
+    @Test void colorsLambdaDeclarationsCallsMembersAndOperators() {
+        var result = tokens("def lambda total = (amount, fee = 2) -> self.rate * amount + sin(fee)\n", false);
+        for (String token : java.util.List.of("STORAGE_TYPE:lambda", "PROPERTY:total", "PARAMETER:amount", "PARAMETER:fee",
+                "KEYWORD:self", "PROPERTY:rate", "OPERATOR:->", "OPERATOR:*", "FUNCTION:sin"))
+            assertTrue(result.contains(token), token + " in " + result);
+    }
+    @Test void colorsBareFormulasScientificNumbersAndNewOperators() {
+        var result = tokens("forward = self.scale + 1e-3 + 2.5E+4\nvalid = (x, y) -> !(x gt y && x let 10) || x := 2; () -> first :: second\nproduct = (x, y) -> x × y @ self.weights : 2 + x! % 3 ^ 2\n", false);
+        for (String token : java.util.List.of("NUMBER:1e-3", "NUMBER:2.5E+4", "OPERATOR:gt", "OPERATOR:let", "OPERATOR:&&",
+                "OPERATOR::=", "OPERATOR:::", "OPERATOR:×", "OPERATOR:@", "OPERATOR::", "OPERATOR:!", "OPERATOR:%", "OPERATOR:^"))
+            assertTrue(result.contains(token), token + " in " + result);
+    }
+    @Test void formulaColorsRecoverAtNewlinesAndDoNotColorCommentsOrStringsAsCalls() {
+        var result = tokens("// forward = (x) -> sin(x)\n!! def lambda f = self.value\nlabel = \"self.rate * sin(x)\"\nforward = (x) -> sin(\nConcept Product\n", false);
+        assertEquals(1, result.stream().filter("FUNCTION:sin"::equals).count());
+        assertTrue(result.contains("TYPE:Product"));
     }
     private static java.util.List<String> tokens(String text, boolean itr) {
         var result = new ArrayList<String>();
