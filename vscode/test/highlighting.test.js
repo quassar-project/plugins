@@ -85,3 +85,13 @@ test('Tara treats use as an ordinary identifier', async () => {
   assert.ok(token);
   assert.ok(!token.scopes.some(scope => scope.startsWith('keyword.')));
 });
+
+
+test('object is not advertised as a property type', async () => {
+  const grammar = await registry.loadGrammar('source.tara');
+  const line = 'def object value';
+  const result = grammar.tokenizeLine(line);
+  const token = result.tokens.find(t => t.startIndex <= line.indexOf('object') && t.endIndex > line.indexOf('object'));
+  assert.ok(token);
+  assert.ok(token.scopes.every(scope => !scope.startsWith('storage.type')));
+});

@@ -64,7 +64,7 @@
             },
             {
               "name": "storage.type.tara",
-              "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|object)\\b"
+              "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource)\\b"
             },
             {
               "name": "constant.language.tara",
@@ -96,7 +96,7 @@
     },
     {
       "name": "storage.type.tara",
-      "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource|object)\\b"
+      "match": "\\b(?:string|integer|long|double|boolean|word|date|time|instant|resource)\\b"
     },
     {
       "name": "constant.language.tara",

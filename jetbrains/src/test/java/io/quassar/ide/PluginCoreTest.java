@@ -5,6 +5,10 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PluginCoreTest {
+    @Test void objectIsNotAPropertyType() {
+        assertEquals(SimpleTokens.Kind.TEXT, SimpleTokens.next("object", 0, 6, 0, false).kind());
+    }
+
     @Test void useIsAnOrdinaryIdentifier() {
         var token = SimpleTokens.next("use", 0, 3, 0, false);
         assertEquals(SimpleTokens.Kind.TEXT, token.kind());
